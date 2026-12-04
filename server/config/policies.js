@@ -29,6 +29,7 @@ module.exports.policies = {
 
   'access-tokens/delete': ['is-authenticated', 'is-external', 'is-session'],
 
+  'users/register': true,
   'users/index': 'is-authenticated',
   'users/create': ['is-authenticated', 'is-admin'],
   'users/show': 'is-authenticated',

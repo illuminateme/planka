@@ -131,6 +131,26 @@ export function* cancelTotpChallenge() {
   yield put(actions.cancelTotpChallenge.success());
 }
 
+export function* register(data) {
+  yield put(actions.register(data));
+
+  try {
+    yield call(api.register, data);
+  } catch (error) {
+    yield put(actions.register.failure(error));
+    return;
+  }
+
+  yield put(actions.register.success());
+
+  // Auto-authenticate after successful registration
+  yield call(authenticate, { emailOrUsername: data.email, password: data.password });
+}
+
+export function* clearRegisterError() {
+  yield put(actions.clearRegisterError());
+}
+
 export default {
   initializeLogin,
   authenticate,
@@ -140,4 +160,6 @@ export default {
   updateTermsLanguage,
   verifyTotp,
   cancelTotpChallenge,
+  register,
+  clearRegisterError,
 };

@@ -12,6 +12,8 @@ const getUsers = (headers) => socket.get('/users', undefined, headers);
 
 const createUser = (data, headers) => socket.post('/users', data, headers);
 
+const register = (data) => http.post('/users/register', data);
+
 /* const getUser = (id, headers) =>
   socket.get(`/users/${id}`, undefined, headers).then((body) => ({
     ...body,
@@ -57,6 +59,7 @@ const deleteUser = (id, headers) => socket.delete(`/users/${id}`, undefined, hea
 export default {
   getUsers,
   createUser,
+  register,
   // getUser,
   getCurrentUser,
   updateUser,

@@ -48,6 +48,18 @@ const cancelTotpChallenge = () => ({
   payload: {},
 });
 
+const register = (data) => ({
+  type: EntryActionTypes.REGISTER,
+  payload: {
+    data,
+  },
+});
+
+const clearRegisterError = () => ({
+  type: EntryActionTypes.REGISTER_ERROR_CLEAR,
+  payload: {},
+});
+
 export default {
   authenticate,
   clearAuthenticateError,
@@ -56,4 +68,6 @@ export default {
   updateTermsLanguage,
   verifyTotp,
   cancelTotpChallenge,
+  register,
+  clearRegisterError,
 };

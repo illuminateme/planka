@@ -9,6 +9,7 @@ import classNames from 'classnames';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation, Trans } from 'react-i18next';
 import { Form, Grid, Header, Message } from 'semantic-ui-react';
+import { Link } from 'react-router';
 import { useDidUpdate, usePrevious, useToggle } from '../../../lib/hooks';
 import { Input } from '../../../lib/custom-ui';
 
@@ -247,6 +248,11 @@ const Content = React.memo(() => {
                   disabled={isSubmitting}
                 />
               </Form>
+              <div style={{ marginTop: '1rem', textAlign: 'center' }}>
+                <Link to="/register" style={{ color: '#4183c4' }}>
+                  {t('common.dontHaveAccount')}
+                </Link>
+              </div>
             </div>
             <div className={styles.poweredBy}>
               <p className={styles.poweredByText}>

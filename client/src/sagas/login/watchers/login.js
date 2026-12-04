@@ -23,5 +23,7 @@ export default function* loginWatchers() {
     takeEvery(EntryActionTypes.TERMS_LANGUAGE_UPDATE, ({ payload: { value } }) =>
       services.updateTermsLanguage(value),
     ),
+    takeEvery(EntryActionTypes.REGISTER, ({ payload: { data } }) => services.register(data)),
+    takeEvery(EntryActionTypes.REGISTER_ERROR_CLEAR, () => services.clearRegisterError()),
   ]);
 }

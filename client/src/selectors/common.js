@@ -18,6 +18,8 @@ export const selectAccessToken = ({ auth: { accessToken } }) => accessToken;
 
 export const selectAuthenticateForm = ({ ui: { authenticateForm } }) => authenticateForm;
 
+export const selectRegisterForm = ({ ui: { registerForm } }) => registerForm;
+
 export const selectUserCreateForm = ({ ui: { userCreateForm } }) => userCreateForm;
 
 export const selectProjectCreateForm = ({ ui: { projectCreateForm } }) => projectCreateForm;
@@ -32,6 +34,7 @@ export default {
   selectUserTrustedDevicesState,
   selectAccessToken,
   selectAuthenticateForm,
+  selectRegisterForm,
   selectUserCreateForm,
   selectProjectCreateForm,
   selectSmtpTestState,

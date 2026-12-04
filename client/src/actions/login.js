@@ -136,6 +136,30 @@ cancelTotpChallenge.failure = (error) => ({
   },
 });
 
+const register = (data) => ({
+  type: ActionTypes.REGISTER,
+  payload: {
+    data,
+  },
+});
+
+register.success = () => ({
+  type: ActionTypes.REGISTER__SUCCESS,
+  payload: {},
+});
+
+register.failure = (error) => ({
+  type: ActionTypes.REGISTER__FAILURE,
+  payload: {
+    error,
+  },
+});
+
+const clearRegisterError = () => ({
+  type: ActionTypes.REGISTER_ERROR_CLEAR,
+  payload: {},
+});
+
 export default {
   initializeLogin,
   authenticate,
@@ -145,4 +169,6 @@ export default {
   updateTermsLanguage,
   verifyTotp,
   cancelTotpChallenge,
+  register,
+  clearRegisterError,
 };
